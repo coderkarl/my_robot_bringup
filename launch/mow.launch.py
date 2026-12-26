@@ -43,7 +43,7 @@ def generate_launch_description():
     
     config_dir = os.path.join(
         get_package_share_directory('my_robot_bringup'),
-        'config')
+        'config') 
     gps_params = os.path.join(config_dir, 'gps.yaml')
     gps_fusion_node = Node(
         package="mowpi_comm2",
