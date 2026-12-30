@@ -76,6 +76,10 @@ def generate_launch_description():
         name="usb_camera",
         output="screen",
         emulate_tty=True,
+        remappings=[
+            ("image_raw", "/usb_camera/image_raw"),
+            ("camera_info", "/usb_camera/camera_info"),
+        ],
         parameters=[{
             "video_device": "/dev/cam_arducam",
             "frame_id": "arducam",
@@ -95,7 +99,7 @@ def generate_launch_description():
         arguments=["raw", "compressed"],
         remappings=[
             ("in", "/usb_camera/image_raw"),
-            ("out", "/usb_camera/image/compressed"),
+            ("out", "/usb_camera/image"),
         ],
     )
     
