@@ -79,10 +79,24 @@ def generate_launch_description():
         parameters=[{
             "video_device": "/dev/cam_arducam",
             "frame_id": "arducam",
-            "image_width": 640,
-            "image_height": 480,
-            "framerate": 30.0,
+            "image_width": 1280,
+            "image_height": 800,
+            "framerate": 10.0,
+            "pixel_format": "mjpeg2rgb",
         }],
+    )
+
+    usb_camera_compressed_node = Node(
+        package="image_transport",
+        executable="republish",
+        name="usb_camera_republish",
+        output="screen",
+        emulate_tty=True,
+        arguments=["raw", "compressed"],
+        remappings=[
+            ("in", "/usb_camera/image_raw"),
+            ("out", "/usb_camera/image/compressed"),
+        ],
     )
     
     # The map is only published once when activated, and scan_sim_launch misses it
@@ -93,6 +107,7 @@ def generate_launch_description():
     ld.add_action(gps_fusion_node)
     ld.add_action(cam_tf)
     ld.add_action(usb_camera_node)
+    ld.add_action(usb_camera_compressed_node)
 
     #ld.add_action(avoid_obs_launch)
     
