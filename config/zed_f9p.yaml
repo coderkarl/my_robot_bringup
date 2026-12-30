@@ -1,6 +1,6 @@
 ublox_gps_node:
   ros__parameters:
-    device: /dev/ttyACM0
+    device: /dev/gps
     frame_id: gps
     uart1:
       baudrate: 38400

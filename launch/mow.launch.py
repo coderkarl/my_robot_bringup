@@ -52,13 +52,47 @@ def generate_launch_description():
         emulate_tty=True,
         parameters=[gps_params],
     )
+
+    cam_tf = Node(
+        package="tf2_ros",
+        executable="static_transform_publisher",
+        output="screen",
+        emulate_tty=True,
+        parameters=[{
+            "x": 0.2,
+            "y": 0.0,
+            "z": 0.4,
+            "roll": 90.0,
+            "pitch": 0.0,
+            "yaw": 90.0,
+            "frame_id": "base_link",
+            "child_frame_id": "arducam",
+        }],
+    )
+
+    usb_camera_node = Node(
+        package="usb_cam",
+        executable="usb_cam_node_exe",
+        name="usb_camera",
+        output="screen",
+        emulate_tty=True,
+        parameters=[{
+            "video_device": "/dev/cam_arducam",
+            "frame_id": "arducam",
+            "image_width": 640,
+            "image_height": 480,
+            "framerate": 30.0,
+        }],
+    )
     
     # The map is only published once when activated, and scan_sim_launch misses it
     ld.add_action(rplidar_launch)
-    ld.add_action(nxp_node)
+    #ld.add_action(nxp_node)
     ld.add_action(ublox_gps_launch)
     ld.add_action(mowpi_node)
     ld.add_action(gps_fusion_node)
+    ld.add_action(cam_tf)
+    ld.add_action(usb_camera_node)
 
     #ld.add_action(avoid_obs_launch)
     
